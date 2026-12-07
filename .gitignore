@@ -1,3 +1,6 @@
 node_modules
 .env
 dist
+
+# Estado de execução por cópia (identidade, PIDs, uploads) — F01
+.run/

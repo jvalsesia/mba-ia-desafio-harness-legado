@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "prd_path": "docs/prd/PRD.md",
+  "generated_at": "2026-12-07T17:23:05Z",
+  "features": {
+    "F01": {
+      "name": "Copy Identity and Address Allocation",
+      "priority": 1,
+      "wave": 1,
+      "dependencies": [],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F02": {
+      "name": "Shared Postgres with Per-Copy Database",
+      "priority": 1,
+      "wave": 2,
+      "dependencies": [
+        "F01"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F03": {
+      "name": "Idempotent Seed",
+      "priority": 1,
+      "wave": 1,
+      "dependencies": [],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F04": {
+      "name": "Centralized Configuration",
+      "priority": 1,
+      "wave": 1,
+      "dependencies": [],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F05": {
+      "name": "One-Command Startup",
+      "priority": 1,
+      "wave": 3,
+      "dependencies": [
+        "F01",
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F06": {
+      "name": "Copy Shutdown",
+      "priority": 1,
+      "wave": 4,
+      "dependencies": [
+        "F05"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F07": {
+      "name": "Gates Command",
+      "priority": 1,
+      "wave": 1,
+      "dependencies": [],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F08": {
+      "name": "Layered Architecture Refactor",
+      "priority": 1,
+      "wave": 2,
+      "dependencies": [
+        "F04",
+        "F07"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F09": {
+      "name": "Code Hygiene Cleanup",
+      "priority": 1,
+      "wave": 3,
+      "dependencies": [
+        "F07",
+        "F08"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F10": {
+      "name": "Project Rules R1–R4",
+      "priority": 1,
+      "wave": 3,
+      "dependencies": [
+        "F07",
+        "F08"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F11": {
+      "name": "Pre-Commit Hook",
+      "priority": 1,
+      "wave": 4,
+      "dependencies": [
+        "F05",
+        "F07"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F12": {
+      "name": "Agent Documentation",
+      "priority": 1,
+      "wave": 5,
+      "dependencies": [
+        "F05",
+        "F06",
+        "F10",
+        "F11"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F13": {
+      "name": "Human README",
+      "priority": 1,
+      "wave": 6,
+      "dependencies": [
+        "F12",
+        "F14"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    },
+    "F14": {
+      "name": "Incident Log",
+      "priority": 1,
+      "wave": 4,
+      "dependencies": [
+        "F05",
+        "F07"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-12-07T17:23:05Z",
+      "completed_at": null
+    }
+  }
+}
