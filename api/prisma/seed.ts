@@ -78,37 +78,59 @@ async function upsertAccounts(db: PrismaClient): Promise<AccountIds> {
   return ids
 }
 
-async function createSampleTicket(db: PrismaClient, sample: SampleTicket, ids: AccountIds) {
-  await db.ticket.create({
-    data: {
-      title: sample.title,
-      description: sample.description,
-      status: sample.status,
-      category: sample.category,
-      priority: sample.priority,
-      triageStatus: sample.triageStatus,
-      customerId: ids.customer,
-      assigneeId: sample.assignee ? ids[sample.assignee] : undefined,
-      replies: {
-        create: sample.replies.map((reply) => ({ authorId: ids[reply.author], body: reply.body })),
+// Verifica e cria dentro da mesma transação, para o chamado e as respostas entrarem juntos ou nenhum.
+// Só olha os chamados do cliente da seed: chamado de outro usuário com o mesmo título não conta.
+async function ensureSampleTicket(db: PrismaClient, sample: SampleTicket, ids: AccountIds): Promise<boolean> {
+  return db.$transaction(async (tx) => {
+    const existing = await tx.ticket.findFirst({
+      where: { customerId: ids.customer, title: sample.title },
+      select: { id: true },
+    })
+    if (existing) return false
+
+    await tx.ticket.create({
+      data: {
+        title: sample.title,
+        description: sample.description,
+        status: sample.status,
+        category: sample.category,
+        priority: sample.priority,
+        triageStatus: sample.triageStatus,
+        customerId: ids.customer,
+        assigneeId: sample.assignee ? ids[sample.assignee] : undefined,
+        replies: {
+          create: sample.replies.map((reply) => ({ authorId: ids[reply.author], body: reply.body })),
+        },
       },
-    },
+    })
+    return true
   })
+}
+
+function formatSummary(created: number): string {
+  const emails = SEED_ACCOUNTS.map((account) => account.email).join(', ')
+  let suffix = 'chamados de exemplo já existiam'
+  if (created === 1) suffix = '1 chamado de exemplo criado'
+  else if (created > 1) suffix = `${created} chamados de exemplo criados`
+  return `seed ok: ${emails} (${suffix})`
 }
 
 async function main() {
-  const ids = await upsertAccounts(prisma)
+  try {
+    const ids = await upsertAccounts(prisma)
 
-  for (const sample of SAMPLE_TICKETS) {
-    await createSampleTicket(prisma, sample, ids)
+    let created = 0
+    for (const sample of SAMPLE_TICKETS) {
+      if (await ensureSampleTicket(prisma, sample, ids)) created += 1
+    }
+
+    console.log(formatSummary(created))
+  } catch (err) {
+    console.error(err)
+    process.exitCode = 1
+  } finally {
+    await prisma.$disconnect()
   }
-
-  console.log(`seed ok: ${SEED_ACCOUNTS.map((account) => account.email).join(', ')}`)
 }
 
 main()
-  .catch((err) => {
-    console.error(err)
-    process.exit(1)
-  })
-  .finally(() => prisma.$disconnect())
