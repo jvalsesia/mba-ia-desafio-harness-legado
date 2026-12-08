@@ -1,0 +1,21 @@
+{
+  "modules": [],
+  "summary": {
+    "violations": [
+      {
+        "type": "dependency",
+        "from": "api/src/a.ts",
+        "to": "api/src/b.ts",
+        "rule": {
+          "severity": "error",
+          "name": "sem-prefixo"
+        }
+      }
+    ],
+    "error": 1,
+    "warn": 0,
+    "info": 0,
+    "ignore": 0,
+    "totalCruised": 2
+  }
+}

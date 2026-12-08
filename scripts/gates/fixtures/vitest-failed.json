@@ -1,0 +1,68 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 1,
+  "numFailedTestSuites": 1,
+  "numTotalTests": 3,
+  "numPassedTests": 2,
+  "numFailedTests": 1,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "falha",
+          "status": "failed",
+          "title": "falha",
+          "duration": 7.3288189999999815,
+          "failureMessages": [
+            "AssertionError: expected 2 to be 3 // Object.is equality\n    at /repo/api/src/services/zq.test.ts:2:35\n    at file:///repo/api/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796733750050,
+      "endTime": 1796733750057.3289,
+      "status": "failed",
+      "message": "",
+      "name": "/repo/api/src/services/gate-probe.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "classifyFake"
+          ],
+          "fullName": "classifyFake classifica cobrança como billing",
+          "status": "passed",
+          "title": "classifica cobrança como billing",
+          "duration": 1.4215389999999957,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "classifyFake"
+          ],
+          "fullName": "classifyFake classifica problema de senha como account",
+          "status": "passed",
+          "title": "classifica problema de senha como account",
+          "duration": 0.3758589999999913,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796733750353,
+      "endTime": 1796733750359.2297,
+      "status": "passed",
+      "message": "",
+      "name": "/repo/api/src/services/auth-service.test.ts"
+    }
+  ]
+}

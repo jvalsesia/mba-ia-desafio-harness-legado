@@ -1,0 +1,49 @@
+{
+  "modules": [],
+  "summary": {
+    "violations": [
+      {
+        "type": "cycle",
+        "from": "api/src/services/c.ts",
+        "to": "api/src/services/a.ts",
+        "unresolvedTo": "./ticket-service",
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G9-sem-ciclo"
+        },
+        "cycle": [
+          {
+            "name": "api/src/services/a.ts",
+            "dependencyTypes": [
+              "local",
+              "import"
+            ]
+          },
+          {
+            "name": "api/src/services/b.ts",
+            "dependencyTypes": [
+              "local",
+              "import"
+            ]
+          },
+          {
+            "name": "api/src/services/c.ts",
+            "dependencyTypes": [
+              "local",
+              "import"
+            ]
+          }
+        ]
+      }
+    ],
+    "error": 1,
+    "warn": 0,
+    "info": 0,
+    "ignore": 0,
+    "totalCruised": 3
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "numTotalTestSuites": 1,
+  "numPassedTestSuites": 1,
+  "numFailedTestSuites": 0,
+  "numTotalTests": 2,
+  "numPassedTests": 2,
+  "numFailedTests": 0,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "classifyFake"
+          ],
+          "fullName": "classifyFake classifica cobrança como billing",
+          "status": "passed",
+          "title": "classifica cobrança como billing",
+          "duration": 1.4215389999999957,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "classifyFake"
+          ],
+          "fullName": "classifyFake classifica problema de senha como account",
+          "status": "passed",
+          "title": "classifica problema de senha como account",
+          "duration": 0.3758589999999913,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796733750353,
+      "endTime": 1796733750359.2297,
+      "status": "passed",
+      "message": "",
+      "name": "/repo/api/src/services/auth-service.test.ts"
+    }
+  ]
+}

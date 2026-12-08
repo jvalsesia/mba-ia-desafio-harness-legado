@@ -1,0 +1,29 @@
+{
+  "issues": [
+    {
+      "file": "src/domain/status.ts",
+      "binaries": [],
+      "catalog": [],
+      "catalogReferences": [],
+      "dependencies": [],
+      "devDependencies": [],
+      "duplicates": [],
+      "enumMembers": [
+        {
+          "name": "Status.Old",
+          "line": 3,
+          "col": 3,
+          "pos": 40
+        }
+      ],
+      "exports": [],
+      "files": [],
+      "namespaceMembers": [],
+      "optionalPeerDependencies": [],
+      "subpaths": [],
+      "types": [],
+      "unlisted": [],
+      "unresolved": []
+    }
+  ]
+}
