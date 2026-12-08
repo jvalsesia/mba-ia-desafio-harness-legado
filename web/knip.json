@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/main.tsx",
+    "index.html",
+    "vite.config.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}"
+  ],
+  "include": [
+    "files",
+    "dependencies",
+    "devDependencies",
+    "exports",
+    "types",
+    "enumMembers"
+  ]
+}
