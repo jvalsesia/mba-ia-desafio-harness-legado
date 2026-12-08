@@ -1,0 +1,356 @@
+{
+  "modules": [],
+  "summary": {
+    "violations": [
+      {
+        "type": "dependency",
+        "from": "api/src/http/routes/health.ts",
+        "to": "api/src/repositories/prisma.ts",
+        "unresolvedTo": "../../repositories/prisma",
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G4-http-sem-banco"
+        }
+      },
+      {
+        "type": "dependency",
+        "from": "api/src/http/routes/stats.ts",
+        "to": "api/src/repositories/prisma.ts",
+        "unresolvedTo": "../../repositories/prisma",
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G4-http-sem-banco"
+        }
+      },
+      {
+        "type": "dependency",
+        "from": "api/src/services/attachment-service.test.ts",
+        "to": "api/src/http/errors.ts",
+        "unresolvedTo": "../http/errors",
+        "dependencyTypes": [
+          "local",
+          "dynamic-import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G6-servico-sem-http"
+        }
+      },
+      {
+        "type": "dependency",
+        "from": "api/src/services/attachment-service.ts",
+        "to": "api/node_modules/express/index.js",
+        "unresolvedTo": "express",
+        "dependencyTypes": [
+          "npm",
+          "type-only",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G6-servico-sem-http"
+        }
+      },
+      {
+        "type": "dependency",
+        "from": "api/src/services/attachment-service.ts",
+        "to": "api/src/http/errors.ts",
+        "unresolvedTo": "../http/errors",
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G6-servico-sem-http"
+        }
+      },
+      {
+        "type": "dependency",
+        "from": "api/src/services/ticket-service.test.ts",
+        "to": "api/src/http/errors.ts",
+        "unresolvedTo": "../http/errors",
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G6-servico-sem-http"
+        }
+      },
+      {
+        "type": "dependency",
+        "from": "api/src/services/ticket-service.ts",
+        "to": "api/src/http/errors.ts",
+        "unresolvedTo": "../http/errors",
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G6-servico-sem-http"
+        }
+      },
+      {
+        "type": "dependency",
+        "from": "api/src/http/routes/tickets.ts",
+        "to": "api/node_modules/openai/index.d.ts",
+        "unresolvedTo": "openai",
+        "dependencyTypes": [
+          "npm",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G7-openai-so-em-integrations"
+        }
+      },
+      {
+        "type": "cycle",
+        "from": "api/src/services/notification-service.ts",
+        "to": "api/src/services/ticket-service.ts",
+        "unresolvedTo": "./ticket-service",
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "rule": {
+          "severity": "error",
+          "name": "G9-sem-ciclo"
+        },
+        "cycle": [
+          {
+            "name": "api/src/services/ticket-service.ts",
+            "dependencyTypes": [
+              "local",
+              "import"
+            ]
+          },
+          {
+            "name": "api/src/services/notification-service.ts",
+            "dependencyTypes": [
+              "local",
+              "import"
+            ]
+          }
+        ]
+      }
+    ],
+    "error": 9,
+    "warn": 0,
+    "info": 0,
+    "ignore": 0,
+    "advisedExitCode": 17,
+    "totalCruised": 41,
+    "totalDependenciesCruised": 89,
+    "ruleSetUsed": {
+      "forbidden": [
+        {
+          "name": "G4-http-sem-banco",
+          "comment": "Rotas e middlewares (src/http) não falam com o banco: nem Prisma, nem repositórios.",
+          "severity": "error",
+          "from": {
+            "path": "^api/src/http/"
+          },
+          "to": {
+            "path": "(^|/)node_modules/(@prisma/client|\\.prisma/client)(/|$)|^api/src/repositories/"
+          },
+          "scope": "module"
+        },
+        {
+          "name": "G6-servico-sem-http",
+          "comment": "Serviços não importam Express, multer nem módulos de src/http, nem como tipo.",
+          "severity": "error",
+          "from": {
+            "path": "^api/src/services/"
+          },
+          "to": {
+            "path": "(^|/)node_modules/(express|multer|@types/express|@types/multer)(/|$)|^api/src/http/"
+          },
+          "scope": "module"
+        },
+        {
+          "name": "G7-openai-so-em-integrations",
+          "comment": "O pacote openai só pode ser importado de src/integrations.",
+          "severity": "error",
+          "from": {
+            "path": "^api/src/",
+            "pathNot": "^api/src/integrations/"
+          },
+          "to": {
+            "path": "(^|/)node_modules/openai(/|$)"
+          },
+          "scope": "module"
+        },
+        {
+          "name": "G9-sem-ciclo",
+          "comment": "Nenhum ciclo de importação, nem só de tipos.",
+          "severity": "error",
+          "from": {
+            "path": "^api/src/"
+          },
+          "to": {
+            "circular": true
+          },
+          "scope": "module"
+        }
+      ]
+    },
+    "environment": {
+      "version": "18.9.0",
+      "nodeVersionSupported": "^22||^24||>=26",
+      "nodeVersionFound": "v24.18.0",
+      "osVersionFound": "x64 linux@6.6.87.2-microsoft-standard-WSL2",
+      "transpilersFound": [
+        {
+          "name": "javascript",
+          "version": "*",
+          "available": true,
+          "currentVersion": "acorn@8.19.0"
+        },
+        {
+          "name": "babel",
+          "version": ">=7.0.0 <9.0.0",
+          "available": false,
+          "currentVersion": "-"
+        },
+        {
+          "name": "coffee-script",
+          "version": ">=1.0.0 <2.0.0",
+          "available": false,
+          "currentVersion": "-"
+        },
+        {
+          "name": "coffeescript",
+          "version": ">=1.0.0 <3.0.0",
+          "available": false,
+          "currentVersion": "-"
+        },
+        {
+          "name": "livescript",
+          "version": ">=1.0.0 <2.0.0",
+          "available": false,
+          "currentVersion": "-"
+        },
+        {
+          "name": "svelte",
+          "version": ">=3.0.0 <6.0.0",
+          "available": false,
+          "currentVersion": "-"
+        },
+        {
+          "name": "swc",
+          "version": ">=1.0.0 <2.0.0",
+          "available": false,
+          "currentVersion": "-"
+        },
+        {
+          "name": "typescript",
+          "version": ">=2.0.0 <7.0.0||>=7.1.0 <8.0.0",
+          "available": true,
+          "currentVersion": "typescript@5.9.3"
+        },
+        {
+          "name": "vue-template-compiler",
+          "version": ">=2.0.0 <3.0.0",
+          "available": false,
+          "currentVersion": "-"
+        },
+        {
+          "name": "@vue/compiler-sfc",
+          "version": ">=3.0.0 <4.0.0",
+          "available": false,
+          "currentVersion": "-"
+        }
+      ],
+      "extensionsFound": [
+        {
+          "extension": ".js",
+          "available": true
+        },
+        {
+          "extension": ".cjs",
+          "available": true
+        },
+        {
+          "extension": ".mjs",
+          "available": true
+        },
+        {
+          "extension": ".jsx",
+          "available": true
+        },
+        {
+          "extension": ".ts",
+          "available": true
+        },
+        {
+          "extension": ".tsx",
+          "available": true
+        },
+        {
+          "extension": ".d.ts",
+          "available": true
+        },
+        {
+          "extension": ".cts",
+          "available": true
+        },
+        {
+          "extension": ".d.cts",
+          "available": true
+        },
+        {
+          "extension": ".mts",
+          "available": true
+        },
+        {
+          "extension": ".d.mts",
+          "available": true
+        },
+        {
+          "extension": ".vue",
+          "available": false
+        },
+        {
+          "extension": ".svelte",
+          "available": false
+        },
+        {
+          "extension": ".ls",
+          "available": false
+        },
+        {
+          "extension": ".coffee",
+          "available": false
+        },
+        {
+          "extension": ".litcoffee",
+          "available": false
+        },
+        {
+          "extension": ".coffee.md",
+          "available": false
+        },
+        {
+          "extension": ".csx",
+          "available": false
+        },
+        {
+          "extension": ".cjsx",
+          "available": false
+        }
+      ]
+    }
+  }
+}
